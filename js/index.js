@@ -1,5 +1,3 @@
-var rowContainer = document.getElementById("row");
-
 //array of objects
 
 var mealData = [
@@ -371,19 +369,20 @@ var mealData = [
 
 //end array of objects
 
-// function
+// display function
 
+let oldIndex = -1;
 function displayMeal() {
-  var randomIndex = Math.floor(Math.random() * mealData.length);
+  do {
+    var randomIndex = Math.floor(Math.random() * mealData.length);
+  } while (oldIndex === randomIndex);
+  oldIndex = randomIndex;
 
-  var mealContainer = "";
-
-  for (let i = 0; i < mealData.length; i++) {
-    if (randomIndex === i) {
-      var selectedMeal = mealData[i];
-      var ingredientsHTML = "";
-      for (var j = 0; j < selectedMeal.ingredients.length; j++) {
-        ingredientsHTML += `
+  let mealContainer = "";
+  var selectedMeal = mealData[randomIndex];
+  var ingredientsHTML = "";
+  for (var j = 0; j < selectedMeal.ingredients.length; j++) {
+    ingredientsHTML += `
       <div class="d-flex gap-3 mb-3">
         <span
           class="rounded-circle d-flex justify-content-center align-items-center text-white fw-semibold flex-shrink-0"
@@ -392,11 +391,11 @@ function displayMeal() {
         <p class="mb-0">${selectedMeal.ingredients[j]}</p>
       </div>
     `;
-      }
+  }
 
-      var instructionsHTML = "";
-      for (var j = 0; j < selectedMeal.instructions.length; j++) {
-        instructionsHTML += `
+  var instructionsHTML = "";
+  for (var j = 0; j < selectedMeal.instructions.length; j++) {
+    instructionsHTML += `
       <div class="d-flex gap-3 mb-4">
         <span
           class="rounded-4 fs-5 d-flex justify-content-center align-items-center text-white fw-bold flex-shrink-0"
@@ -405,11 +404,11 @@ function displayMeal() {
         <p>${selectedMeal.instructions[j]}</p>
       </div>
     `;
-      }
+  }
 
-      var tipsHTML = "";
-      for (var j = 0; j < selectedMeal.tips.length; j++) {
-        tipsHTML += `
+  var tipsHTML = "";
+  for (var j = 0; j < selectedMeal.tips.length; j++) {
+    tipsHTML += `
       <div class="box d-flex gap-3 align-items-center p-4 rounded-4 mb-3"
         style="background-color: #fffbeb; border-left: 4px solid #e17100;">
         <div class="text-white rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
@@ -419,56 +418,56 @@ function displayMeal() {
         <div>${selectedMeal.tips[j]}</div>
       </div>
     `;
-      }
+  }
 
-      var nutritionData = [
-        {
-          label: "Calories",
-          icon: "fa-fire",
-          bg: "#ffedd4",
-          color: "var(--main-color)",
-          index: 0,
-        },
-        {
-          label: "Protein",
-          icon: "fa-dumbbell",
-          bg: "#dbeafe",
-          color: "#155dfc",
-          index: 1,
-        },
-        {
-          label: "Carbohydrates",
-          icon: "fa-wheat-awn",
-          bg: "#fef9c2",
-          color: "#d08700",
-          index: 2,
-        },
-        {
-          label: "Fat",
-          icon: "fa-droplet",
-          bg: "#ffe2e2",
-          color: "#e7000b",
-          index: 3,
-        },
-        {
-          label: "Fiber",
-          icon: "fa-seedling",
-          bg: "#dbfce7",
-          color: "#00a63e",
-          index: 4,
-        },
-        {
-          label: "Sodium",
-          icon: "fa-cube",
-          bg: "#fce7f3",
-          color: "#e60076",
-          index: 5,
-        },
-      ];
+  var nutritionData = [
+    {
+      label: "Calories",
+      icon: "fa-fire",
+      bg: "#ffedd4",
+      color: "var(--main-color)",
+      index: 0,
+    },
+    {
+      label: "Protein",
+      icon: "fa-dumbbell",
+      bg: "#dbeafe",
+      color: "#155dfc",
+      index: 1,
+    },
+    {
+      label: "Carbohydrates",
+      icon: "fa-wheat-awn",
+      bg: "#fef9c2",
+      color: "#d08700",
+      index: 2,
+    },
+    {
+      label: "Fat",
+      icon: "fa-droplet",
+      bg: "#ffe2e2",
+      color: "#e7000b",
+      index: 3,
+    },
+    {
+      label: "Fiber",
+      icon: "fa-seedling",
+      bg: "#dbfce7",
+      color: "#00a63e",
+      index: 4,
+    },
+    {
+      label: "Sodium",
+      icon: "fa-cube",
+      bg: "#fce7f3",
+      color: "#e60076",
+      index: 5,
+    },
+  ];
 
-      var nutritionHTML = "";
-      for (var j = 0; j < nutritionData.length; j++) {
-        nutritionHTML += `
+  var nutritionHTML = "";
+  for (var j = 0; j < nutritionData.length; j++) {
+    nutritionHTML += `
     <div class="box d-flex justify-content-between align-items-center p-3 rounded-4 mb-3"
       style="background-color: #f9fafb">
       <div class="d-flex gap-3 align-items-center">
@@ -481,12 +480,12 @@ function displayMeal() {
       <div class="fw-bold">${selectedMeal.nutrition[nutritionData[j].index]}</div>
     </div>
   `;
-      }
+  }
 
-      var perparingTime =
-        parseInt(selectedMeal.cookTime) + parseInt(selectedMeal.prepTime);
-      if (perparingTime >= 45) {
-        mealContainer += `
+  var perparingTime =
+    parseInt(selectedMeal.cookTime) + parseInt(selectedMeal.prepTime);
+  if (perparingTime >= 45) {
+    mealContainer += `
         <div class="col-lg-4 rounded-5">
             <div class="image position-relative">
               <img
@@ -704,8 +703,8 @@ function displayMeal() {
             </div>
           </div>
     `;
-      } else {
-        mealContainer += `
+  } else {
+    mealContainer += `
         <div class="col-lg-4 rounded-5">
             <div class="image position-relative">
               <img
@@ -916,10 +915,7 @@ function displayMeal() {
             </div>
           </div>
     `;
-      }
-    }
   }
-  rowContainer.innerHTML = mealContainer;
+  document.getElementById("row").innerHTML = mealContainer;
 }
-
 displayMeal();
